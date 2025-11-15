@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Online | Beranda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .product-card:hover {
+      transform: scale(1.02);
+      transition: 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <!-- Navbar -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold text-blue-600">TokoIkkum</h1>
+      <input id="searchInput" type="text" placeholder="Cari produk..." class="border rounded-lg px-4 py-2 w-60 focus:outline-none focus:ring focus:ring-blue-300" />
+    </div>
+  </header>
+
+  <!-- Filter -->
+  <div class="max-w-7xl mx-auto mt-6 px-4">
+    <div class="flex justify-between items-center">
+      <h2 class="text-xl font-semibold">Semua Produk</h2>
+      <select id="categoryFilter" class="border px-3 py-2 rounded-md focus:ring focus:ring-blue-300">
+        <option value="semua">Semua Kategori</option>
+        <option value="elektronik">Elektronik</option>
+        <option value="fashion">Fashion</option>
+        <option value="makanan">Makanan</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Produk Grid -->
+  <main class="max-w-7xl mx-auto mt-6 px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="productGrid">
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 bg-white py-6 text-center text-sm text-gray-500 border-t">
+    © 2025 TokoIkkum. Semua Hak Dilindungi.
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Headphone Bluetooth (cocok buat lu yang bermimpi jadi kayak thimoty ronald)", price: 250000, category: "elektronik", image: "https://via.placeholder.com/300x200?text=Headphone" },
+      { id: 2, name: "Kaos Polos Premium (bagus untuk dipinggir pantai kek ikan asin)", price: 80000, category: "fashion", image: "https://via.placeholder.com/300x200?text=Kaos+Polos" },
+      { id: 3, name: "Smartwatch & BayGon", price: 500000, category: "elektronik", image: "https://via.placeholder.com/300x200?text=Smartwatch" },
+      { id: 4, name: "Keripik Pisang rasa dosol", price: 25000, category: "makanan", image: "https://via.placeholder.com/300x200?text=Keripik+Pisang" },
+      { id: 5, name: "Jaket Denim untuk keringat dingin", price: 200000, category: "fashion", image: "https://via.placeholder.com/300x200?text=Jaket+Denim" },
+      { id: 6, name: "Mi Instan Premium bagus untuk orang kaya yang sombong dan rakus kayak tikus", price: 15000, category: "makanan", image: "https://via.placeholder.com/300x200?text=Mi+Instan" },
+    ];
+
+    const grid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+
+    function renderProducts(filter = '') {
+      grid.innerHTML = '';
+      const search = searchInput.value.toLowerCase();
+      const category = categoryFilter.value;
+      const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(search) &&
+        (category === 'semua' || p.category === category)
+      );
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg cursor-pointer';
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.name}" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-semibold text-lg">${p.name}</h3>
+            <p class="text-blue-600 font-bold mt-2">Rp${p.price.toLocaleString('id-ID')}</p>
+            <a href="product.html?id=${p.id}" class="mt-3 inline-block bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Lihat Detail</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener('input', renderProducts);
+    categoryFilter.addEventListener('change', renderProducts);
+    renderProducts();
+  </script>
+</body>
+</html>

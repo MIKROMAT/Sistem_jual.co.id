@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --primary: #0059ff;
+  --secondary: #00c4ff;
+  --dark: #0f172a;
+  --light: #f8f9fb;
+  --shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--light);
+  color: var(--dark);
+}
+
+/* Navbar */
+.navbar {
+  background: var(--dark);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.nav-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 8%;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+  color: var(--secondary);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero-inner h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.hero-inner span {
+  color: yellow;
+}
+
+.btn {
+  background: var(--primary);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: var(--secondary);
+}
+
+.btn-glow {
+  box-shadow: 0 0 10px var(--secondary);
+}
+
+/* Produk */
+.products {
+  padding: 60px 8%;
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.product {
+  background: white;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+}
+
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.product .info {
+  padding: 15px;
+}
+
+/* Detail produk */
+.detail-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 50px 8%;
+  align-items: center;
+}
+
+.product-detail img {
+  max-width: 400px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.product-detail .info {
+  flex: 1;
+}
+
+/* Keranjang */
+.cart .container, .checkout .container {
+  padding: 50px 8%;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+}
+
+.cart-summary {
+  margin-top: 30px;
+  text-align: right;
+}
+
+/* Checkout */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  max-width: 500px;
+  margin: auto;
+}
+
+input, textarea, select {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  width: 100%;
+}
+
+footer {
+  text-align: center;
+  background: var(--dark);
+  color: white;
+  padding: 20px;
+  margin-top: 40px;
+}

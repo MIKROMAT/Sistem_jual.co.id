@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="bg-white shadow-md p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-blue-600">TokoIkkum</h1>
+    <a href="index.html" class="text-blue-500 hover:underline">Kembali</a>
+  </header>
+
+  <main class="max-w-5xl mx-auto mt-10 px-4" id="productDetail"></main>
+
+  <script>
+    const products = [
+      { id: 1, name: "Headphone Bluetooth", price: 250000, category: "elektronik", image: "https://via.placeholder.com/500x350?text=Headphone", desc: "Headphone wireless dengan kualitas suara jernih dan bass kuat." },
+      { id: 2, name: "Kaos Polos Premium", price: 80000, category: "fashion", image: "https://via.placeholder.com/500x350?text=Kaos+Polos", desc: "Kaos nyaman dengan bahan katun premium dan tidak mudah kusut." },
+      { id: 3, name: "Smartwatch", price: 500000, category: "elektronik", image: "https://via.placeholder.com/500x350?text=Smartwatch", desc: "Smartwatch multifungsi dengan pelacak kesehatan dan notifikasi real-time." },
+      { id: 4, name: "Keripik Pisang tanpa di rebus, dan kukus", price: 25000, category: "makanan", image: "https://via.placeholder.com/500x350?text=Keripik+Pisang", desc: "Keripik pisang manis dan renyah cocok untuk camilan keluarga." },
+      { id: 5, name: "Jaket Denim, boar ngelindungi lu dari godaan syetan", price: 200000, category: "fashion", image: "https://via.placeholder.com/500x350?text=Jaket+Denim", desc: "Jaket denim stylish yang cocok untuk segala suasana." },
+      { id: 6, name: "Mi Instan Premium , cocok untuk orang sombong, angkuh, korupsi, koruptor, keturunan tikus", price: 15000, category: "makanan", image: "https://via.placeholder.com/500x350?text=Mi+Instan", desc: "Mi instan lezat dengan bumbu khas dan kualitas premium." },
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id'));
+    const product = products.find(p => p.id === id);
+    const container = document.getElementById('productDetail');
+
+    if (product) {
+      container.innerHTML = `
+        <div class="bg-white shadow-lg rounded-xl overflow-hidden grid md:grid-cols-2 gap-6 p-6">
+          <img src="${product.image}" alt="${product.name}" class="w-full h-80 object-cover rounded-lg">
+          <div>
+            <h2 class="text-3xl font-bold mb-2">${product.name}</h2>
+            <p class="text-gray-500 capitalize mb-3">Kategori: ${product.category}</p>
+            <p class="text-blue-600 text-2xl font-bold mb-4">Rp${product.price.toLocaleString('id-ID')}</p>
+            <p class="text-gray-700 mb-6">${product.desc}</p>
+            <button class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">Tambah ke Keranjang</button>
+          </div>
+        </div>
+      `;
+    } else {
+      container.innerHTML = `<p class="text-center text-gray-500 text-lg mt-20">Produk tidak ditemukan.</p>`;
+    }
+  </script>
+</body>
+</html>

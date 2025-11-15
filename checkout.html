@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Toko Ikkum</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-flex">
+      <h1 class="logo">🛒 Toko Ikkum</h1>
+      <nav>
+        <a href="index.html">Beranda</a>
+        <a href="product.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="checkout">
+    <div class="container">
+      <h2>Formulir Pembayaran</h2>
+      <form id="checkout-form">
+        <label>Nama Lengkap</label>
+        <input type="text" id="name" placeholder="Masukkan nama anda..." required />
+
+        <label>Alamat Pengiriman</label>
+        <textarea id="address" placeholder="Masukkan alamat lengkap..." required></textarea>
+
+        <label>Metode Pembayaran</label>
+        <select id="payment">
+          <option value="transfer">Transfer Bank</option>
+          <option value="cod">Bayar di Tempat (COD)</option>
+        </select>
+
+        <button type="submit" class="btn btn-glow">Selesaikan Pembelian</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <strong>Toko Ikkum</strong>. Semua Hak Dilindungi.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
